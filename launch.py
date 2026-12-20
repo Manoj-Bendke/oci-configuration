@@ -16,7 +16,9 @@ config = {
     "key_content": os.environ["OCI_KEY_CONTENT"].strip(),
 }
 oci.config.validate_config(config)
-
+print("user:", config["user"][:14])
+print("tenancy:", config["tenancy"][:17])
+print("fingerprint pairs:", len(config["fingerprint"].split(":")))
 compartment_id = config["tenancy"]
 ssh_key = os.environ["SSH_PUBLIC_KEY"].strip()
 
