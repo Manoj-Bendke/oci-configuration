@@ -2,10 +2,8 @@ name: OCI ARM Retry
 
 on:
   schedule:
-    # Runs every 15 minutes. For lighter usage, change to '0 * * * *' (hourly).
-    - cron: '*/15 * * * *'
+    - cron: '23 * * * *'   # hourly, at an off-peak minute
   workflow_dispatch:
-
 permissions:
   contents: read
 
@@ -16,7 +14,7 @@ concurrency:
 jobs:
   launch:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
